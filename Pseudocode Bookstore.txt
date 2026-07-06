@@ -1,0 +1,22 @@
+START
+
+Store users and the books they have bought
+
+Choose the target user
+
+FOR each other user
+    Compare their books with the target user’s books
+    Calculate how similar they are
+
+    FOR each book bought by the other user
+        IF target user has not bought the book
+            Add the book to recommendations
+        END IF
+    END FOR
+END FOR
+
+Sort recommendations by highest similarity score
+
+Display recommended books
+
+END
