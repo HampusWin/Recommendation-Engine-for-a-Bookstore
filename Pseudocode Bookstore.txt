@@ -1,22 +1,78 @@
 START
 
-Store users and the books they have bought
+IMPORT random module
 
-Choose the target user
+CREATE Book class
+    STORE book ID and book title
+END CLASS
 
-FOR each other user
-    Compare their books with the target user’s books
-    Calculate how similar they are
+CREATE User class
+    STORE user ID and user name
+    CREATE set to store purchased books
 
-    FOR each book bought by the other user
-        IF target user has not bought the book
-            Add the book to recommendations
+    FUNCTION buy_book(book_id)
+        ADD book ID to purchased books set
+    END FUNCTION
+END CLASS
+
+CREATE RecommendationEngine class
+    CREATE dictionary to store users
+    CREATE dictionary to store books
+
+    FUNCTION add_user(user)
+        ADD user to users dictionary using user ID as key
+    END FUNCTION
+
+    FUNCTION add_book(book)
+        ADD book to books dictionary using book ID as key
+    END FUNCTION
+
+    FUNCTION jaccard_similarity(user_a, user_b)
+        FIND books bought by both users
+        FIND all unique books bought by either user
+
+        IF there are no books THEN
+            RETURN 0
         END IF
-    END FOR
-END FOR
 
-Sort recommendations by highest similarity score
+        RETURN number of shared books / number of all unique books
+    END FUNCTION
 
-Display recommended books
+    FUNCTION recommend_books(target_user_id)
+        FIND target user using target user ID
+        CREATE empty recommendations dictionary
+
+        FOR each other user in users dictionary
+            IF other user is not the target user THEN
+                CALCULATE similarity between target user and other user
+
+                FOR each book bought by other user
+                    IF target user has not bought the book THEN
+                        ADD similarity score to recommendation score
+                    END IF
+                END FOR
+            END IF
+        END FOR
+
+        SORT recommendations by highest score
+        RETURN recommendations
+    END FUNCTION
+END CLASS
+
+CREATE recommendation engine
+
+CREATE book objects
+ADD books to recommendation engine
+
+CREATE user objects
+ADD purchases to each user
+
+ADD users to recommendation engine
+
+RANDOMLY choose a target user
+
+GENERATE recommendations for target user
+
+DISPLAY recommended book titles and scores
 
 END
